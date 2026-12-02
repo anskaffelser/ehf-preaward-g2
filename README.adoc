@@ -7,5 +7,10 @@ Please use link:https://anskaffelser.dev/preaward/g2/[Anskaffelser.dev] for easy
 Run `make build` to generate the parent site. The build initializes the EHF CV
 submodule and requires Docker.
 
+For a release build, run `make build RELEASE=2026-12-02` using the release tag.
+This generates `target/validator/no.anskaffelser.ehf.preaward.g2-2026-12-02.asice`;
+without `RELEASE`, the validator archive uses `snapshot`. CI supplies the Git
+tag automatically for tagged builds.
+
 The CI workflow additionally builds EHF CV and copies its site to
 `target/site/cv1.0`.

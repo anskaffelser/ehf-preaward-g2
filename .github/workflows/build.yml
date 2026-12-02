@@ -22,7 +22,12 @@ jobs:
 
       - name: Build
         run: |
-          make build
+          if [[ "$GITHUB_REF_TYPE" == "tag" ]]; then
+            make build RELEASE="$GITHUB_REF_NAME"
+            test -f "target/validator/no.anskaffelser.ehf.preaward.g2-${GITHUB_REF_NAME}.asice"
+          else
+            make build
+          fi
           sudo chown -R "$(id -u):$(id -g)" target
 
       - name: Build and add EHF CV site
